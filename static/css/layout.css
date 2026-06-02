@@ -1,0 +1,191 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+.error-msg {
+    color: red;
+    font-size: 13px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#0f172a,#1e293b);
+}
+
+.login-box{
+background:rgb(194, 188, 188);
+padding:40px;
+width:350px;
+border-radius:12px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+backdrop-filter: blur(10px);             /* efecto cristal */
+border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.login-box h2{
+text-align:center;
+margin-bottom:10px;
+color:#2563eb;
+}
+
+.login-box p{
+text-align:center;
+font-size:14px;
+color:#64748b;
+margin-bottom:30px;
+}
+
+.input-group{
+margin-bottom:20px;
+}
+
+.input-group label{
+font-size:13px;
+color:#475569;
+}
+
+.input-group input{
+width:100%;
+padding:12px;
+margin-top:6px;
+border-radius:8px;
+border:1px solid #e2e8f0;
+outline:none;
+font-size:14px;
+transition:.2s;
+}
+
+.input-group input:focus{
+border-color:#3b82f6;
+box-shadow:0 0 0 2px rgba(30, 66, 124, 0.15);
+}
+
+.password-container{
+position:relative;
+}
+
+.toggle{
+position:absolute;
+right:12px;
+top:50%;
+transform:translateY(-50%);
+cursor:pointer;
+font-size:16px;
+color:#64748b;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:8px;
+background:#2563eb;
+color:white;
+font-weight:500;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#3664e4;
+}
+
+.links{
+margin-top:20px;
+text-align:center;
+font-size:13px;
+}
+
+.links a{
+margin: 0 10px;
+text-decoration:none;
+color:#2563eb;
+font-weight:500;
+}
+
+.links a:hover{
+text-decoration:underline;
+}
+.logo-container {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.login-logo {
+    width: 100px; /* Ajusta el tamaño según tu logo */
+    height: auto;
+    /* Si tu logo es circular puedes usar: border-radius: 50%; */
+}
+
+/* ALERTAS */
+#alertContainer {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000;
+    max-width: 400px;
+}
+
+.alert {
+    color: white;
+    font-size: 14px;
+    margin-bottom: 10px;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    animation: slideIn 0.3s ease-out;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.alert-error {
+    background: #ef4444;
+}
+
+.alert-message {
+    background: #2563eb;
+}
+
+.alert button {
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    margin-left: 10px;
+    font-size: 18px;
+    padding: 0;
+    transition: 0.2s;
+}
+
+.alert button:hover {
+    opacity: 0.8;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+}

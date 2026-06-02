@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+
+{% block title %}Registrar Estudiante{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+    <div class="login-box">
+        <h2>Registrar Estudiante</h2>
+        <p>Complete los datos del nuevo estudiante</p>
+
+        <form action="/rector/guardar" method="POST" autocomplete="off">
+
+            <div class="input-group">
+                <label>Nombre</label>
+                <input type="text" name="nombre" placeholder="Ej: name" required>
+            </div>
+
+            <div class="input-group">
+                <label>Apellido</label>
+                <input type="text" name="apellido" placeholder="Ej: apellido" required>
+            </div>
+
+            <div class="input-group">
+                <label>Correo</label>
+                <input type="email" name="email" placeholder="usuario@email.com" required>
+            </div>
+            <div class="input-group">
+            <label>Contraseña</label>
+            <div class="password-container">
+                <input type="password" id="password" name="password" placeholder="********" required
+                    autocomplete="new-password">
+                <span class="toggle" onclick="togglePassword()">👁</span>
+            </div>
+        </div>
+
+            <div class="form-buttons">
+                <a href="/" class="btn-cancelar">Cancelar</a>
+                <button type="submit">Guardar</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+{% endblock %}

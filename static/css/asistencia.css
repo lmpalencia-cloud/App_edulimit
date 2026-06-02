@@ -1,0 +1,121 @@
+.asistencia-wrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.asistencia-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.asistencia-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.btn-volver {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-volver:hover {
+    background: #2563eb;
+}
+
+.asistencia-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.asistencia-table thead {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.asistencia-table thead th {
+    padding: 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.asistencia-table tbody tr {
+    border-bottom: 1px solid #e2e8f0;
+    transition: background 0.2s;
+}
+
+.asistencia-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.asistencia-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.asistencia-table td {
+    padding: 16px;
+    font-size: 14px;
+    color: #475569;
+}
+
+.asistencia-rank {
+    font-weight: 700;
+    color: #667eea;
+    font-size: 16px;
+}
+
+.asistencia-nombre {
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.asistencia-count {
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    text-align: center;
+    min-width: 80px;
+}
+
+.asistencia-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: #94a3b8;
+    font-size: 16px;
+}
+
+.asistencia-empty svg {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+.month-label {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+}

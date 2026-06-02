@@ -1,0 +1,84 @@
+{% extends "layout.html" %}
+
+{% block title %}Editar Estudiante - EduLimit{% endblock %}
+
+{% block estilos %}
+
+<link rel="stylesheet" href="/static/css/dashboard.css">
+
+
+{% endblock %}
+
+<script src="/static/js/actualizar_estudiante.js"></script>
+
+
+{% block content %}
+<div class="form-container">
+    <div class="login-box">
+        <h2>Editar Estudiante</h2>
+        <p>Actualice los datos del estudiante</p>
+
+        <form action="/rector/actualizar_estudiante" method="POST" id="formEditarEstudiante">
+            <input type="hidden" name="id_usuario" value="{{ estudiante[0] }}">
+
+            <div class="input-group">
+                <label for="nombre">Nombre</label>
+                <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    value="{{ estudiante[1] }}"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="apellido">Apellido</label>
+                <input
+                    type="text"
+                    id="apellido"
+                    name="apellido"
+                    value="{{ estudiante[2] }}"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="{{ estudiante[3] }}"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="id_curso">Curso</label>
+                <select name="id_curso" id="id_curso" required>
+                    <option value="">Seleccionar curso</option>
+
+                    {% for c in cursos %}
+                    <option
+                        value="{{ c[0] }}"
+                        {% if c[0] == estudiante[4] %}selected{% endif %}
+                    >
+                        {{ c[1] }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-buttons">
+                <a href="/rector/dashboard" class="btn-cancelar">Cancelar</a>
+                <button type="submit">Guardar cambios</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/static/js/editar_estudiante.js"></script>
+<script src="/static/js/layout.js"></script>
+
+{% endblock %}

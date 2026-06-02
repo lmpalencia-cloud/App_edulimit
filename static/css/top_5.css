@@ -1,0 +1,131 @@
+.top5-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+}
+    
+.top5-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+    
+.top5-header h1 {
+    font-size: 32px;
+    color: #1e293b;
+    margin-bottom: 10px;
+}
+    
+.top5-header p {
+    color: #64748b;
+    font-size: 16px;
+}
+    
+.ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+    
+.ranking-item {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    transition: .3s;
+}
+    
+.ranking-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+    
+.ranking-position {
+    font-size: 24px;
+    font-weight: 700;
+    min-width: 50px;
+    text-align: center;
+}
+    
+.ranking-position.first {
+    color: #f59e0b;
+}
+    
+.ranking-position.second {
+color: #9ca3af;
+}
+    
+.ranking-position.third {
+    color: #d97706;
+}
+    
+.ranking-position.other {
+    color: #6b7280;
+}
+    
+.ranking-info {
+    flex: 1;
+    margin-left: 20px;
+}
+    
+.ranking-nombre {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 5px;
+}
+    
+.ranking-detalles {
+    font-size: 13px;
+    color: #64748b;
+}
+    
+.ranking-promedio {
+    margin-left: auto;
+    text-align: right;
+}
+    
+.promedio-label {
+    font-size: 12px;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+    
+.promedio-valor {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2563eb;
+}
+    
+.back-button {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 10px 18px;
+    background: #e2e8f0;
+    color: #475569;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: .2s;
+}
+    
+.back-button:hover {
+    background: #cbd5e1;
+}
+    
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    color: #94a3b8;
+}
+    
+.medal {
+    display: inline-block;
+    font-size: 24px;
+    margin-right: 10px;
+}

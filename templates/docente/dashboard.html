@@ -1,0 +1,372 @@
+{% extends "layout.html" %}
+
+{% block title %}Dashboard Docente - EduLimit{% endblock %}
+{% block estilos %}
+<link rel="stylesheet" href="/static/css/dashboard.css">
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="/static/img/logo.png" alt="EduLimit" class="nav-logo">
+            <span>EduLimit</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="javascript:void(0)" onclick="mostrarSeccion('cursos')" data-seccion="cursos"
+                class="nav-item active">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                    <path
+                        d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.11-2.278-.037-3.213.492zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783" />
+                </svg>
+                Cursos
+            </a>
+            <a href="javascript:void(0)" onclick="mostrarSeccion('estudiantes')" data-seccion="estudiantes"
+                class="nav-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                    <path
+                        d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6m-5.784 6A2.24 2.24 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.3 6.3 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1zM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5" />
+                </svg>
+                Lista de Estudiantes
+            </a>
+            <a href="javascript:void(0)" onclick="mostrarSeccion('material')" data-seccion="material" class="nav-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                    <path
+                        d="M4 0h5.293A1 1 0 0 1 10 .293L13.707 4a1 1 0 0 1 .293.707V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2m5.5 1.5v2a1 1 0 0 0 1 1h2z" />
+                </svg>
+                Material
+            </a>
+            <a href="javascript:void(0)" onclick="mostrarSeccion('actividades')" data-seccion="actividades"
+                class="nav-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                    <path
+                        d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2z" />
+                    <path
+                        d="M7 5.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m-1.496-.854a.5.5 0 0 1 0 .708l-1.5 1.5a.5.5 0 0 1-.708 0l-.5-.5a.5.5 0 1 1 .708-.708l.146.147 1.146-1.147a.5.5 0 0 1 .708 0M7 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m-1.496-.854a.5.5 0 0 1 0 .708l-1.5 1.5a.5.5 0 0 1-.708 0l-.5-.5a.5.5 0 0 1 .708-.708l.146.147 1.146-1.147a.5.5 0 0 1 .708 0" />
+                </svg>
+                Actividades
+            </a>
+            <a href="/docente/asistencia_mensual" class="nav-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                    <path
+                        d="M8 4.5a.5.5 0 0 1 .5.5v3.362l2.236-1.218a.5.5 0 0 1 .5.866L8.71 8.71l2.236 1.218a.5.5 0 1 1-.5.866L8.5 8.638V12a.5.5 0 0 1-1 0V8.638l-2.236 1.218a.5.5 0 1 1-.5-.866L7.29 8.71 5.054 7.492a.5.5 0 0 1 .5-.866L8 8.362V5a.5.5 0 0 1 .5-.5" />
+                </svg>
+                Asistencia Mensual
+            </a>
+            <a href="/docente/perfil" class="nav-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                    <path
+                        d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m.146-7.354l-.353-.354A.5.5 0 0 0 9 0H7a.5.5 0 0 0-.354.146l-.353.354A7 7 0 0 0 0 8v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a7 7 0 0 0-7.146-7.354" />
+                    <circle cx="8" cy="8" r="8" fill="none" stroke="currentColor" stroke-width=".5" />
+                </svg>
+                Mi Perfil
+            </a>
+        </nav>
+
+         <div class="sidebar-footer">
+            <a href="/" class="btn-logout">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0z"/>
+                    <path fill-rule="evenodd" d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z"/>
+                </svg>
+                Cerrar Sesión
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+
+        <!-- Topbar -->
+        <div class="topbar">
+            <button class="menu-toggle" onclick="toggleSidebar()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd"
+                        d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5" />
+                </svg>
+            </button>
+            <div class="topbar-user">
+                <span>Bienvenido, {{ session.get('nombre', 'Usuario') }}</span>
+            </div>
+        </div>
+
+        <!-- Secciones -->
+        <div class="dashboard-content">
+
+            <!-- Cursos -->
+            <section id="cursos" class="section">
+                <h2 class="section-title">📚 Mis Cursos</h2>
+                <div class="cards-grid">
+                    {% if cursos %}
+                    {% for curso in cursos %}
+                    <div class="card">
+                        <h3>{{ curso[1] }}</h3>
+                        <p>{{ curso[2] }}</p>
+                        <button class="btn-agregar" onclick="abrirModalAsistencia()">
+                            <i class="fas fa-plus"></i> registrar asistencia
+                        </button>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <p class="empty">No tienes cursos asignados.</p>
+                    {% endif %}
+                </div>
+            </section>
+
+            <!-- Estudiantes -->
+            <section id="estudiantes" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">👨‍🎓 Lista de Estudiantes</h2>
+                    <a href="/docente/top_5_estudiantes" class="btn-top5">
+                        <i class="fas fa-star"></i> TOP 5
+                    </a>
+                </div>
+                <div class="search-container">
+                    <input type="text" id="buscarEstudiante" class="search-input"
+                        placeholder="🔍 Buscar por nombre, apellido, materia o curso..." onkeyup="filtrarEstudiantes()">
+                </div>
+                <div class="table-container">
+                    <table class="tabla" id="tablaEstudiantes">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nombre</th>
+                                <th>Apellido</th>
+                                <th>Curso</th>
+                                <th>Materia</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if estudiantes %}
+                            {% for e in estudiantes %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td>{{ e[0] }}</td>
+                                <td>{{ e[1] }}</td>
+                                <td>{{ e[2] }}</td>
+                                <td>{{ e[3] }}</td>
+                            </tr>
+                            {% endfor %}
+                            {% else %}
+                            <tr>
+                                <td colspan="5" class="empty">No hay estudiantes registrados.</td>
+                            </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Material -->
+            <section id="material" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">📄 Material</h2>
+                    <button class="btn-agregar" onclick="abrirModalMaterial()">
+                        <i class="fas fa-plus"></i> Agregar Material
+                    </button>
+                </div>
+                <div class="cards-grid">
+                    {% if materiales %}
+                    {% for m in materiales %}
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: start; gap: 10px;">
+                            <h3 style="margin: 0; flex: 1;">{{ m[0] }}</h3>
+                            <button class="btn-delete"
+                                onclick="if(confirm('¿Eliminar este material?')) window.location.href='/docente/eliminar_material/{{ m[4] }}';"
+                                title="Eliminar">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                        <p><strong>Tipo:</strong> {{ m[1] }}</p>
+                        <p style="word-break: break-all; overflow-wrap: break-word;"><strong>URL:</strong> <a
+                                href="{{ m[2] }}" target="_blank"
+                                style="color: #3b82f6; text-decoration: none; word-break: break-all;">{{ m[2] }}</a></p>
+                        <p><strong>Materia:</strong> {{ m[3] }}</p>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <p class="empty">No hay material cargado aún.</p>
+                    {% endif %}
+                </div>
+            </section>
+
+            <!-- Actividades -->
+            <section id="actividades" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">📋 Actividades</h2>
+
+                    <button class="btn-agregar" onclick="abrirModalActividad()">
+                        <i class="fas fa-plus"></i> Agregar Actividad
+                    </button>
+                </div>
+                <div class="cards-grid">
+                    {% if actividades %}
+                    {% for a in actividades %}
+
+                    <div class="card">
+                        <h3>{{ a[0] }}</h3>
+                        <p>{{ a[1] }}</p>
+                        <button class="btn-delete"
+                            onclick="if(confirm('¿Eliminar esta actividad?')) window.location.href='/docente/eliminar_actividad/{{ a[2] }}';"
+                            title="Eliminar">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+
+
+
+                    {% endfor %}
+                    {% else %}
+                    <p class="empty">No hay actividades registradas aún.</p>
+                    {% endif %}
+                </div>
+            </section>
+
+        </div>
+    </div>
+</div>
+
+<!-- Modal Agregar Actividad -->
+<div id="modalActividad" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Agregar Nueva Actividad</h3>
+            <button class="modal-close" onclick="cerrarModalActividad()">&times;</button>
+        </div>
+        <form id="formActividad" method="POST" action="/docente/agregar_actividad">
+            <div class="form-group">
+                <label for="titulo">Título de la Actividad</label>
+                <input type="text" id="titulo" name="titulo" required placeholder="Ingrese el título">
+            </div>
+            <div class="form-group">
+                <label for="descripcion">Descripción</label>
+                <textarea id="descripcion" name="descripcion" required placeholder="Ingrese la descripción"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="fecha_entrega">Fecha de Entrega</label>
+                <input type="date" id="fecha_entrega" name="fecha_entrega" required>
+                <small style="color: #94a3b8; margin-top: 4px; display: block;">La fecha debe ser igual o posterior a
+                    hoy</small>
+            </div>
+            <div class="form-group">
+                <label for="id_materia">Materia</label>
+                <select id="id_materia" name="id_materia" required>
+                    <option value="">Seleccionar materia</option>
+                    {% for materia in materias %}
+                    <option value="{{ materia[0] }}">{{ materia[1] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancelar" onclick="cerrarModalActividad()">Cancelar</button>
+                <button type="submit" class="btn-guardar">Guardar Actividad</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Agregar Material -->
+<div id="modalMaterial" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Agregar Nuevo Material</h3>
+            <button class="modal-close" onclick="cerrarModalMaterial()">&times;</button>
+        </div>
+        <form id="formMaterial" method="POST" action="/docente/agregar_recurso_educativo">
+            <div class="form-group">
+                <label for="titulo_material">Título del Material</label>
+                <input type="text" id="titulo_material" name="titulo" required
+                    placeholder="Ingrese el título del material">
+            </div>
+            <div class="form-group">
+                <label for="tipo_archivo">Tipo de Archivo</label>
+                <select id="tipo_archivo" name="tipo_archivo" required>
+                    <option value="">Seleccionar tipo</option>
+                    <option value="PDF">PDF</option>
+                    <option value="Video">Video</option>
+                    <option value="Documento">Documento</option>
+                    <option value="Imagen">Imagen</option>
+                    <option value="Presentación">Presentación</option>
+                    <option value="Enlace">Enlace Web</option>
+                    <option value="Otro">Otro</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="url_acceso">URL o Enlace</label>
+                <input type="url" id="url_acceso" name="url_acceso" required placeholder="https://ejemplo.com/archivo">
+            </div>
+            <div class="form-group">
+                <label for="id_materia_material">Materia</label>
+                <select id="id_materia_material" name="id_materia" required>
+                    <option value="">Seleccionar materia</option>
+                    {% for materia in materias %}
+                    <option value="{{ materia[0] }}">{{ materia[1] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancelar" onclick="cerrarModalMaterial()">Cancelar</button>
+                <button type="submit" class="btn-guardar">Guardar Material</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Registrar Asistencia -->
+<div id="modalAsistencia" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Registrar Asistencia</h3>
+            <button class="modal-close" onclick="cerrarModalAsistencia()">
+                &times;
+            </button>
+        </div>
+
+        <form id="formAsistencia" method="POST" action="/docente/registrar_asistencia">
+
+            <div class="form-group">
+                <label for="id_usuario_asistencia">Estudiante</label>
+                <select id="id_usuario_asistencia" name="id_usuario" required>
+                    <option value="">Seleccionar estudiante</option>
+
+                    {% for e in estudiantes %}
+                    <option value="{{ e[4] }}">
+                        {{ e[0] }} {{ e[1] }} - {{ e[2] }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="estado_asistencia">Estado</label>
+                <select id="estado_asistencia" name="estado" required>
+                    <option value="">Seleccionar</option>
+                    <option value="Asistio">Asistio</option>
+                    <option value="Falto">Falto</option>
+                    <option value="Excusa">Excusa</option>
+                </select>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-cancelar" onclick="cerrarModalAsistencia()">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn-guardar">
+                    Guardar
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+{% endblock %}
